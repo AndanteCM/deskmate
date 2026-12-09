@@ -2106,14 +2106,18 @@ The wallpaper that knows you.</textarea>
       // ---- Beta: donation links ----
       // Empty until the accounts exist. A button that goes nowhere is worse
       // than no button, so the card falls back to an explanation instead.
+      // Ko-fi rather than Buy Me a Coffee: BMC settles through Stripe, and
+      // Stripe does not open accounts to Korean residents, so the money would
+      // arrive and never come out. Ko-fi pays into the creator's own PayPal,
+      // and PayPal Korea supports withdrawing to a Korean bank.
       const SUPPORT = {
-        bmc: '',   // https://buymeacoffee.com/<name>
-        toss: '',  // Toss 송금 링크 (for Korean visitors)
+        kofi: 'https://ko-fi.com/deskmate',  // for visitors paying from abroad
+        toss: '',  // https://toss.me/<id>      — for Korean visitors
       };
       const supBtns = document.getElementById('supBtns');
       if (supBtns) {
         const rows = [];
-        if (SUPPORT.bmc) rows.push(`<a class="sup-btn btn-primary" href="${SUPPORT.bmc}" target="_blank" rel="noopener">☕ Buy me a coffee</a>`);
+        if (SUPPORT.kofi) rows.push(`<a class="sup-btn btn-primary" href="${SUPPORT.kofi}" target="_blank" rel="noopener">☕ Buy me a coffee</a>`);
         if (SUPPORT.toss) rows.push(`<a class="sup-btn btn-ghost" href="${SUPPORT.toss}" target="_blank" rel="noopener">토스로 후원하기</a>`);
         supBtns.innerHTML = rows.length
           ? rows.join('')
