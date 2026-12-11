@@ -544,25 +544,6 @@
       }
       .bx-p { font-size: 14px; line-height: 1.65; color: var(--w-text-dim); margin: 0 0 15px; }
       .bx-p b { color: var(--w-text); }
-      /* The command is the whole point of the card, so it gets to look like a
-         terminal: inset, mono, one line, with the copy button inside the box. */
-      .cmd {
-        display: flex; align-items: center; gap: 10px;
-        background: var(--w-bg); border: 1px solid var(--w-border);
-        border-radius: 12px; padding: 11px 11px 11px 14px;
-      }
-      .cmd code {
-        flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px;
-        color: var(--w-text); white-space: nowrap; overflow-x: auto;
-        scrollbar-width: none;
-      }
-      .cmd code::-webkit-scrollbar { display: none; }
-      .cmd-copy {
-        flex: none; padding: 7px 14px; border-radius: 9px; border: none; cursor: pointer;
-        background: var(--accent); color: #0a0a0c; font: inherit; font-size: 12px; font-weight: 700;
-        transition: filter 0.15s var(--ease);
-      }
-      .cmd-copy:hover { filter: brightness(1.08); }
       .bx-notes { list-style: none; padding: 0; margin: 16px 0 0; }
       .bx-notes li {
         position: relative; padding-left: 16px; margin: 8px 0;
@@ -2077,37 +2058,6 @@ The wallpaper that knows you.</textarea>
         win: REL + 'Deskmate.Setup.0.2.8.exe',
       };
       document.querySelectorAll('[data-dl]').forEach((a) => { if (DL[a.dataset.dl]) a.href = DL[a.dataset.dl]; });
-
-      // ---- Beta: copy the install command ----
-      const cmdCopy = document.getElementById('cmdCopy');
-      cmdCopy?.addEventListener('click', () => {
-        const node = document.getElementById('installCmd');
-        let settled = false;
-        const flash = (msg) => {
-          if (settled) return;
-          settled = true;
-          cmdCopy.textContent = msg;
-          setTimeout(() => { cmdCopy.textContent = 'Copy'; }, 1800);
-        };
-
-        // Select the text first. It is the part that always works, and it
-        // leaves ⌘C available when the clipboard API doesn't come through.
-        const r = document.createRange();
-        r.selectNodeContents(node);
-        getSelection().removeAllRanges();
-        getSelection().addRange(r);
-
-        // Never await this: with a permission prompt pending, writeText
-        // returns a promise that never settles either way, and awaiting it
-        // leaves the button silent forever. Race it instead.
-        setTimeout(() => flash('Press ⌘C'), 700);
-        try {
-          navigator.clipboard.writeText(node.textContent.trim())
-            .then(() => flash('Copied'), () => flash('Press ⌘C'));
-        } catch (_) {
-          flash('Press ⌘C');
-        }
-      });
 
       // ---- Beta: donation links ----
       // Empty until the accounts exist. A button that goes nowhere is worse
