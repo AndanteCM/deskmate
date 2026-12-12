@@ -1802,7 +1802,8 @@ The wallpaper that knows you.</textarea>
                 <li><b>Press Alt+Space</b> to open the workspace. Opening it by double-tapping Ctrl needs Accessibility permission first.</li>
                 <li>macOS will ask for <b>Accessibility</b> (so Dusty can run off with your cursor) and <b>Camera</b> (only for the optional selfie easter egg). Decline either and the rest still works.</li>
                 <li><b>This is the last download you'll need.</b> From 0.2.9 the app fetches new versions itself and offers a restart — nothing to come back here for.</li>
-                <li><b>Coming from 0.2.7 or earlier?</b> Accessibility has to be granted once more — the signature changed, so macOS sees a new app. It sticks from now on.</li>
+                <li><b>Coming from 0.2.7 or earlier?</b> Accessibility has to be granted once more — the signature changed, so macOS sees a new app. <b>Remove Deskmate from the list and add it again:</b> the old entry is still sitting there looking enabled, and un-ticking and re-ticking it won't do. System Settings → Privacy &amp; Security → Accessibility. It sticks from now on.</li>
+                <li><b>On an Intel Mac,</b> everything works except Dusty actually grabbing your cursor — that one needs <code>brew install cliclick</code>. The app tells you if it's missing instead of just sitting there.</li>
               </ul>
               <p class="bx-alt">
                 <b>Windows:</b> <a data-dl="win" href="#">grab the .exe</a>. Not signed yet —
