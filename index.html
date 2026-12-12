@@ -1801,6 +1801,7 @@ The wallpaper that knows you.</textarea>
               <ul class="bx-notes">
                 <li><b>Press Alt+Space</b> to open the workspace. Opening it by double-tapping Ctrl needs Accessibility permission first.</li>
                 <li>macOS will ask for <b>Accessibility</b> (so Dusty can run off with your cursor) and <b>Camera</b> (only for the optional selfie easter egg). Decline either and the rest still works.</li>
+                <li><b>This is the last download you'll need.</b> From 0.2.9 the app fetches new versions itself and offers a restart — nothing to come back here for.</li>
                 <li><b>Coming from 0.2.7 or earlier?</b> Accessibility has to be granted once more — the signature changed, so macOS sees a new app. It sticks from now on.</li>
               </ul>
               <p class="bx-alt">
@@ -1821,8 +1822,9 @@ The wallpaper that knows you.</textarea>
               </p>
               <p class="bx-p">
                 It renews every year, and the same certificate signs everything that
-                comes after. Next on the list: auto-update, which signing just made
-                possible, and a Windows certificate so that side stops warning people too.
+                comes after. It already paid for the next thing too — auto-update
+                landed in 0.2.9, and it needed a signed app to work at all. Still on
+                the list: a Windows certificate, so that side stops warning people too.
               </p>
               <p class="bx-p">
                 Donations buy nothing in the app — everyone already has everything.
@@ -2051,11 +2053,11 @@ The wallpaper that knows you.</textarea>
       // ⚠️ Version-pinned: GitHub's /releases/latest/download/ shortcut needs the
       // exact filename, and ours carry the version. Bump these on every release.
       // (The install.sh route doesn't — it reads the latest tag from the API.)
-      const REL = 'https://github.com/AndanteCM/deskmate-releases/releases/download/v0.2.8/';
+      const REL = 'https://github.com/AndanteCM/deskmate-releases/releases/download/v0.2.9/';
       const DL = {
-        macArm: REL + 'Deskmate-0.2.8-arm64.dmg',
-        macIntel: REL + 'Deskmate-0.2.8.dmg',
-        win: REL + 'Deskmate.Setup.0.2.8.exe',
+        macArm: REL + 'Deskmate-0.2.9-arm64.dmg',
+        macIntel: REL + 'Deskmate-0.2.9.dmg',
+        win: REL + 'Deskmate.Setup.0.2.9.exe',
       };
       document.querySelectorAll('[data-dl]').forEach((a) => { if (DL[a.dataset.dl]) a.href = DL[a.dataset.dl]; });
 
