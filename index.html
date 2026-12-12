@@ -2054,11 +2054,14 @@ The wallpaper that knows you.</textarea>
       // ⚠️ Version-pinned: GitHub's /releases/latest/download/ shortcut needs the
       // exact filename, and ours carry the version. Bump these on every release.
       // (The install.sh route doesn't — it reads the latest tag from the API.)
-      const REL = 'https://github.com/AndanteCM/deskmate-releases/releases/download/v0.2.9/';
+      const REL = 'https://github.com/AndanteCM/deskmate-releases/releases/download/v0.2.10/';
+      // Windows is unchanged in 0.2.10 (both fixes are macOS permission
+      // handling) and there is no 0.2.10 exe, so it keeps pointing at 0.2.9.
+      const WIN_REL = 'https://github.com/AndanteCM/deskmate-releases/releases/download/v0.2.9/';
       const DL = {
-        macArm: REL + 'Deskmate-0.2.9-arm64.dmg',
-        macIntel: REL + 'Deskmate-0.2.9.dmg',
-        win: REL + 'Deskmate.Setup.0.2.9.exe',
+        macArm: REL + 'Deskmate-0.2.10-arm64.dmg',
+        macIntel: REL + 'Deskmate-0.2.10.dmg',
+        win: WIN_REL + 'Deskmate.Setup.0.2.9.exe',
       };
       document.querySelectorAll('[data-dl]').forEach((a) => { if (DL[a.dataset.dl]) a.href = DL[a.dataset.dl]; });
 
